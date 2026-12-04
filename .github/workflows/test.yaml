@@ -15,7 +15,18 @@ on:
         description: "Url of smee.io to forward logs to local grafana. Must be different than traces and metrics url"
         required: true
         type: string
-
+      traceparent:
+        description: Trace context traceparent
+        required: false
+        type: string
+      tracestate:
+        description: Trace context tracestate
+        required: false
+        type: string
+      baggage:
+        description: Trace context baggage
+        required: false
+        type: string
 jobs:
   validate-renovate-config-if-needed:
     name: Validate Renovate config (if needed)
@@ -39,6 +50,7 @@ jobs:
           OTEL_METRICS_EXPORTER: otlp 
         with:
           secrets_to_redact: ${{ github.token }}
+          only_job: true
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
