@@ -50,7 +50,7 @@ jobs:
           OTEL_METRICS_EXPORTER: otlp 
         with:
           secrets_to_redact: ${{ github.token }}
-          only_job: true
+          is_finally_job: true
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
